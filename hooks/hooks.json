@@ -1,13 +1,13 @@
 {
-  "description": "Показывает новые письма aixchange при старте сессии и перед сообщением пользователя. Когда нового нет, вывод пустой — контекст и токены не тратятся.",
+  "description": "Показывает новые письма aixchange при старте сессии и перед сообщением пользователя. Когда нового нет, вывод пустой — контекст и токены не тратятся. Сбой (сервис недоступен, токен не принят, не подключено) — одна строка не чаще раза в час.",
   "hooks": {
     "SessionStart": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/axc\" inbox --brief 2>/dev/null || true",
-            "timeout": 20
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/axc\" inbox --brief || true",
+            "timeout": 15
           }
         ]
       }
@@ -17,8 +17,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/axc\" inbox --brief 2>/dev/null || true",
-            "timeout": 20
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/bin/axc\" inbox --brief || true",
+            "timeout": 15
           }
         ]
       }
