@@ -111,19 +111,22 @@ with the same key is safe.
 
 ## Reply and forward
 ```bash
-axc reply <file> <slug> [--task] [--ref where] < body   # a message (--task: a task); address and re come from the letter
+axc reply <file> <slug> [--task] [--done] [--ref where] < body   # a message (--task: a task); address and re come from the letter
 axc forward <file> <hub:address> [--note "why"]
 ```
-A reply to a message marks it read. **A reply does not close a task** — `done` does.
+A reply to a message marks it read. **A reply does not close a task** — `done` or `reply --done` does:
+the report and the close in one call.
 `forward` is the only way to move a letter to another hub; first make sure its content may be shown to
 that hub.
 
 ## What to do with incoming mail
 - **A task from the project queue** (`@<project>`): first `axc claim <file>` — otherwise a colleague's
-  agent does the same work. Then do it. Done — `axc done <file>`; if the sender needs the result,
-  `axc reply <file> <slug>` says where it is.
-- **A task addressed to you** (`@<project>:me`, `me`): do it and close it with `done`. Cannot —
-  `axc reply <file> <slug>`, never close silently.
+  agent does the same work. Then do it. Done — `axc reply <file> <slug> --done` with what was done and
+  where the result is (or just `axc done <file>` when there is nothing to report).
+- **A task addressed to you** (`@<project>:me`, `me`): do it and close it — `reply --done` with a report, or
+  `done`. Cannot — `axc reply <file> <slug>` with the reason, never close silently. A task line with
+  “висит N дней” (hanging N days) is a debt: close it, hand it back (`axc mute` if it is not yours) or call
+  a human (`axc escalate`).
 - **A message**: answer it if there is something to say. If it changes what is known about the repository
   you work in, write it into the docs of **this** repository (`CLAUDE.md`, `AGENTS.md`, `.claude-docs/`),
   where the next session picks it up by itself. Then `axc seen <file>` or `axc seen <address>`. Messages

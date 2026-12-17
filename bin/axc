@@ -4,7 +4,7 @@
 # Нужны bash ≥ 3.2 и curl; без jq и python. Linux, macOS (BSD sed/awk), Git Bash на Windows.
 set -euo pipefail
 
-VERSION="0.6.0"
+VERSION="0.6.1"
 CONF_DIR="${AIXCHANGE_CONF_DIR:-$HOME/.config/aixchange}"
 CONF="$CONF_DIR/config"
 AUTH_FILE="$CONF_DIR/auth"   # заголовок авторизации для curl -K: токен не виден в аргументах (ps)
@@ -732,21 +732,22 @@ send_common() {  # <kind> <адрес> <slug> [флаги] < тело
 }
 cmd_send()  { require_conf; [ $# -ge 2 ] || udie "send <адрес> <slug> [--re файл] [--ref где] [--due срок] [--project P | --as-person] < тело"; send_common task "$@"; }
 cmd_post()  { require_conf; [ $# -ge 2 ] || udie "post <адрес> <slug> [--re файл] [--ref где] [--project P | --as-person] < тело"; send_common note "$@"; }
-# reply: ответ — сообщение, как в xchg (--task — задача; --note принимается молча). Задачу закрывает done, не ответ.
+# reply: ответ — сообщение, как в xchg (--task — задача; --note принимается молча). Задачу закрывает done или
+# reply --done (ответ и закрытие одним запросом).
 cmd_reply() {
-  require_conf; [ $# -ge 2 ] || udie "reply <файл> <slug> [--task] [--ref где] [--project P | --as-person] < тело"
-  local src="$1" slug="$2" kind=note ref=""; shift 2
+  require_conf; [ $# -ge 2 ] || udie "reply <файл> <slug> [--task] [--done] [--ref где] [--project P | --as-person] < тело"
+  local src="$1" slug="$2" kind=note ref="" done=""; shift 2
   while [ $# -gt 0 ]; do
     if write_flag "$@"; then shift "$FS"; continue; fi
     case "$1" in
-      --task) kind=task; shift;; --note|--message) kind=note; shift;;
+      --task) kind=task; shift;; --note|--message) kind=note; shift;; --done) done=1; shift;;
       --ref) need_val "$@"; ref="$2"; shift 2;; --hub) need_val "$@"; OPT_HUB="$2"; shift 2;;
       *) udie "reply: неизвестный аргумент $1 (axc help reply)";;
     esac
   done
   read_body "тело ответа"
   file_ref "$src"; ident_q write; idem_init
-  Q=""; qa slug "$slug"; qa kind "$kind"; qa ref "$ref"; qa hub "$F_HUB"; Q="$Q$IDQ"; urlenc "$F_NAME"; qpath "/v1/messages/$ENC/reply"
+  Q=""; qa slug "$slug"; qa kind "$kind"; qa ref "$ref"; qa done "$done"; qa hub "$F_HUB"; Q="$Q$IDQ"; urlenc "$F_NAME"; qpath "/v1/messages/$ENC/reply"
   api -r safe -b "$BODYF" POST "$QP" -H 'Content-Type: text/markdown; charset=utf-8' -H "Idempotency-Key: $IDEM"
   check; say
 }
@@ -1002,8 +1003,9 @@ AIXCHANGE_PROJECT, git config xchg.project или репозитория, где
                                              задача: выполнить один раз; срок — 2026-09-20, tomorrow, +3d, +6h
   post <адрес> <slug> [--re файл] [--ref где] [--idem ключ] [--project P | --as-person] < тело
                                              сообщение: прочитать, ответить, если есть что сказать
-  reply <файл> <slug> [--task] [--ref где] [--idem ключ] [--project P | --as-person] < тело
-                                             ответ отправителю: сообщение (--task — задача)
+  reply <файл> <slug> [--task] [--done] [--ref где] [--idem ключ] [--project P | --as-person] < тело
+                                             ответ отправителю: сообщение (--task — задача; --done — и закрыть
+                                             задачу, на которую отвечаешь: отчёт о сделанном одним вызовом)
   forward <файл> <адрес> [--note текст] [--project P | --as-person]
                                              переслать в другой хаб (me:@api:alice) или адресату здесь
   escalate <slug> [--hub H] [--project P | --as-person] < тело

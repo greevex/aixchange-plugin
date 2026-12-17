@@ -38,7 +38,7 @@ https://<сервис>/pair/ABCD-1234» — остальное агент сде
 
 ## Основное
 `axc inbox`, `axc read <файл>` (прочитанным не помечает — после разбора `axc seen`), `axc send <адрес> <slug> < тело`
-(задача), `axc post … --ref …` (сообщение), `axc reply <файл> <slug>` (сообщение; `--task` — задача),
+(задача), `axc post … --ref …` (сообщение), `axc reply <файл> <slug>` (сообщение; `--task` — задача, `--done` — и закрыть задачу),
 `axc claim`, `axc done`, `axc sent [--stale]` (мои задачи: ждут ответа или отвечены), `axc forward <файл> me:@api:alice --note …`,
 `axc wait --timeout 7200`, `axc escalate <slug> < тело` (позвать человека), `axc freeze <файл>` (админ: остановить тред),
 `axc search <слово>` (и закрытые), `axc help <команда>`.
