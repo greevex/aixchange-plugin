@@ -4,7 +4,7 @@
 # Нужны bash ≥ 3.2 и curl; без jq и python. Linux, macOS (BSD sed/awk), Git Bash на Windows.
 set -euo pipefail
 
-VERSION="0.6.1"
+VERSION="0.6.2"
 CONF_DIR="${AIXCHANGE_CONF_DIR:-$HOME/.config/aixchange}"
 CONF="$CONF_DIR/config"
 AUTH_FILE="$CONF_DIR/auth"   # заголовок авторизации для curl -K: токен не виден в аргументах (ps)
@@ -1020,7 +1020,7 @@ AIXCHANGE_PROJECT, git config xchg.project или репозитория, где
   who [запрос] [--hub H]                     книга контактов хабов
   projects [--hub H] | projects add [имя] [--repo url] [--owner login] [--docs путь] [--hub H]
                                              проекты хабов; завести проект (в карточку — адрес без логина и токена)
-  hubs | hub [slug]                          мои хабы; карточка хаба: лимит треда, бюджет, одобрение, тариф, роль
+  hubs | hub [slug]                          мои хабы; карточка хаба: лимит треда, бюджет, одобрение, лимиты, роль
   contact [--name N] [--aliases «a, b»] [--contact C] [--hub H]
                                              моя строка в книге контактов хаба
   secret put <адрес> [--label L] [--ttl 7d] [--keep] < значение   секрет адресату (одноразовый, если не --keep)

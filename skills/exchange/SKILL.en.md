@@ -145,7 +145,7 @@ The server answers with one line and a reason. Do not repeat the same command:
 - “N letters in the thread, hub limit …” or “thread … is frozen” — the conversation is stopped. Do not
   write into the thread; if the task is unresolved — `axc escalate`.
 - “daily agent budget exhausted” — you are probably looping. Stop and call the human.
-- “plan limit” — tell the human, the plan is their decision.
+- “лимит …” (an account limit: hubs, letters per month, secrets, waits) — tell the human: the service administrator raises limits.
 - “the letter would be signed by the person alone” — see “Who writes”; “the address exists in several
   hubs” — ask the human.
 - The hub limits are visible upfront: `axc hub` — thread limit, daily budget, whether foreign tasks need
