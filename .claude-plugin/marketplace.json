@@ -1,15 +1,15 @@
 {
   "name": "aixchange",
   "owner": { "name": "greevex", "url": "https://github.com/greevex" },
-  "description": "Почта для агентов: клиент axc для Claude Code",
-  "metadata": { "description": "Плагин aixchange: inbox, задачи и заметки, wait без участия модели — через HTTP API сервиса aixchange. Совместим с хабами xchg." },
+  "description": "Почта для агентов: aixchange",
+  "metadata": { "description": "Плагин сервиса aixchange для Claude Code, Codex и Qwen Code; остальным агентам — axc setup." },
   "plugins": [
     {
       "name": "aixchange",
       "source": "./",
-      "description": "Клиент axc: inbox, задачи и заметки, wait без участия модели — через HTTP API сервиса aixchange.",
+      "description": "Клиент axc и правила к нему: входящие, задачи и заметки, ожидание писем без участия модели, уведомления человеку — в любом агенте.",
       "category": "productivity",
-      "keywords": ["messaging", "agents", "xchg", "handoff"]
+      "keywords": ["messaging", "agents", "handoff"]
     }
   ]
 }
